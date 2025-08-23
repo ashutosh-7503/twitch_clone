@@ -8,6 +8,7 @@ import 'package:twitch_clone/screens/home_screen.dart';
 import 'package:twitch_clone/screens/login_screen.dart';
 import 'package:twitch_clone/screens/onborading_screen.dart';
 import 'package:twitch_clone/screens/sig_up_screen.dart';
+import 'package:twitch_clone/widgets/loader.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,12 +41,15 @@ class MyApp extends StatelessWidget {
         HomeScreen.routeName: (context) => const HomeScreen(),
       },
       home: FutureBuilder(
-        future: AuthRepository().getCurrentUser(context),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.active) {
-            
+        future: AuthRepository().getCurrentUser(context).then((value)=>value),
+        builder: (context, snapshot) { 
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Loader();
           }
-          return CircularProgressIndicator();
+          if (snapshot.hasData) {
+            return const HomeScreen();
+          }
+          return OnboradingScreen();
         },
       ),
     );

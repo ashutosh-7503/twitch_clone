@@ -79,4 +79,8 @@ class AuthRepository {
     }
     return result;
   }
+
+  signOutUser() async {
+    await _supabaseClient.auth.signOut();
+  }
 }
