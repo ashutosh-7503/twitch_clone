@@ -236,6 +236,7 @@ class _BraoadcastScreenState extends State<BraoadcastScreen> {
     final user = Provider.of<UserProvider>(context).user;
     return PopScope(
       canPop: false,
+      // ignore: deprecated_member_use
       onPopInvoked: (didPop) async {
         if (didPop) {
           return;
