@@ -2,7 +2,7 @@
 
 A **Twitch-inspired live streaming app** built with **Flutter** and **Agora RTC**, allowing users to **broadcast**, **watch live streams**, and **chat in real-time**.
 
-![app_screenshots][twitch_clone.png]
+![app_screenshots](twitch_clone.png)
 
 ---
 
